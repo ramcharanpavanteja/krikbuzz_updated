@@ -1,0 +1,22 @@
+# Two app instances sharing one SQLite volume (same host) and Redis pub/sub.
+x-app: &app
+  build: .
+  environment:
+    REDIS_URL: redis://redis:6379
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    GROQ_API_KEY: ${GROQ_API_KEY:-}
+    OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+  volumes: [data:/app/data]
+  depends_on: [redis]
+services:
+  redis:
+    image: redis:7-alpine
+  app1:
+    <<: *app
+    ports: ["3000:3000"]
+  app2:
+    <<: *app
+    ports: ["3001:3000"]
+volumes:
+  data:

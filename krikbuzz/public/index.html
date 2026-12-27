@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krikbuzz Live</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <h1>Krikbuzz <span>Live</span></h1>
+    <label class="sr" for="match">Match</label>
+    <select id="match"></select>
+    <button id="account" type="button">Log in</button>
+  </header>
+
+  <section class="board" aria-label="Scoreboard">
+    <p id="conn" class="conn" role="status">Connecting…</p>
+    <div id="score" aria-busy="true"><p class="skeleton">Loading the scoreboard…</p></div>
+    <p id="announce" class="sr" aria-live="polite"></p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Match sections">
+    <button role="tab" id="t-live" aria-controls="p-live" aria-selected="true">Live</button>
+    <button role="tab" id="t-card" aria-controls="p-card" aria-selected="false" tabindex="-1">Card</button>
+    <button role="tab" id="t-predict" aria-controls="p-predict" aria-selected="false" tabindex="-1">Predict</button>
+    <button role="tab" id="t-board" aria-controls="p-board" aria-selected="false" tabindex="-1">Leaders</button>
+    <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" tabindex="-1">Chat</button>
+    <button role="tab" id="t-ask" aria-controls="p-ask" aria-selected="false" tabindex="-1">Ask</button>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section role="tabpanel" id="p-live" aria-labelledby="t-live">
+      <div id="summary" class="card" hidden></div>
+      <ol id="feed" class="feed" aria-label="Ball by ball, newest first"></ol>
+      <p id="feed-empty" class="empty">Waiting for the first ball…</p>
+    </section>
+
+    <section role="tabpanel" id="p-card" aria-labelledby="t-card" hidden><div id="scorecard"></div></section>
+
+    <section role="tabpanel" id="p-predict" aria-labelledby="t-predict" hidden>
+      <h2 id="open-title">Next over</h2>
+      <p>How many runs? Right bucket scores 10, the neighbouring one scores 3.</p>
+      <div class="buckets" role="group" aria-labelledby="open-title">
+        <button type="button" data-bucket="0-5">0–5</button>
+        <button type="button" data-bucket="6-10">6–10</button>
+        <button type="button" data-bucket="11+">11+</button>
+      </div>
+      <p id="predict-msg" role="status"></p>
+      <h2>Your predictions</h2>
+      <ul id="mine" class="list"></ul>
+    </section>
+
+    <section role="tabpanel" id="p-board" aria-labelledby="t-board" hidden><div id="leaders"></div></section>
+
+    <section role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
+      <ul id="chat" class="chat" role="log" aria-label="Fan chat"></ul>
+      <p id="chat-empty" class="empty">No messages yet. Start the conversation.</p>
+      <form id="chat-form" class="row">
+        <label class="sr" for="chat-text">Message</label>
+        <input id="chat-text" maxlength="280" autocomplete="off" placeholder="Say something…" required>
+        <button>Send</button>
+      </form>
+      <p id="chat-msg" class="error" role="alert"></p>
+    </section>
+
+    <section role="tabpanel" id="p-ask" aria-labelledby="t-ask" hidden>
+      <form id="ask-form" class="row">
+        <label class="sr" for="ask-text">Question about this match</label>
+        <input id="ask-text" maxlength="300" placeholder="Who is the top scorer?" required>
+        <button>Ask</button>
+      </form>
+      <div class="chips">
+        <button type="button">Who is the top scorer?</button>
+        <button type="button">What is the score?</button>
+        <button type="button">How many runs in the last over?</button>
+      </div>
+      <ul id="answers" class="list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <dialog id="auth" aria-labelledby="auth-title">
+    <form id="auth-form">
+      <h2 id="auth-title">Log in</h2>
+      <label id="name-row" hidden>Name <input name="name" maxlength="40" autocomplete="nickname"></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" minlength="6" autocomplete="current-password" required></label>
+      <p id="auth-msg" class="error" role="alert"></p>
+      <button class="primary">Continue</button>
+      <button type="button" id="auth-switch" class="link">New here? Create an account</button>
+      <button type="button" id="auth-close" class="link">Keep watching without an account</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
